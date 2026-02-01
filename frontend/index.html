@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Salary Simulation</title>
+
+        <link rel="icon" href="logo.png">
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="logo">Salary Simulation</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Keunggulan</a></li>
+                <li><a href="#app" class="btn-nav">Cek Gaji</a></li>
+            </ul>
+        </nav>
+
+        <!-- HOME PAGE -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Berapa Sebenarnya <br> <span class="highlight">Harga Pasar</span> Anda?</h1>
+                <p>Jangan menebak-nebak. Gunakan Artificial Intelligence kami untuk memprediksi standar gaji yang layak berdasarkan profil profesional Anda secara real-time.</p>
+                <button onclick="scrollToApp()" class="btn-primary">Mulai Prediksi</button>
+            </div>
+            <div class="hero-image">
+                <div class="blob"></div>
+            </div>
+        </section>
+
+        <!-- KEUNGGULAN -->
+        <section id="features" class="features">
+            <div class="feature-card">
+                <h3>🚀 Real-time Data</h3>
+                <p>Terhubung langsung dengan server prediksi untuk hasil yang akurat.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎯 Analisis Detail</h3>
+                <p>Mempertimbangkan industri, pengalaman, hingga tipe pekerjaan.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 Privasi Aman</h3>
+                <p>Prediksi dilakukan secara lokal atau aman melalui API kami.</p>
+            </div>
+        </section>
+
+        <!-- FORM PREDICTION -->
+        <section id="app" class="app-section">
+            <div class="container">
+                <header>
+                    <h2>💼 Salary Predictor</h2>
+                    <p>Lengkapi profil di bawah untuk prediksi akurat</p>
+                </header>
+
+                <!-- INSTANT BUTTON -->
+                <div class="preset-wrapper">
+                    <p class="preset-title">⚡ Coba simulasi cepat:</p>
+                    <div class="preset-buttons">
+                        <button type="button" class="preset-btn" data-preset="fresh">🎓 Fresh Graduate</button>
+                        <button type="button" class="preset-btn" data-preset="mid">👨‍💻 Mid-Level</button>
+                        <button type="button" class="preset-btn" data-preset="senior">🧠 Senior</button>
+                    </div>
+                </div>
+
+                <!-- SALARY PREDICTION PAGE-->
+                <form id="salaryForm">
+
+                    <!-- #1 -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="job_title">Job Title</label>
+                            <select id="job_title" required>
+                                <option value="">Loading Jobs...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Lokasi (Opsional)</label>
+                            <select id="location">
+                                <option value="">Loading Locations...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- #2 -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="company_industry">Industri Perusahaan</label>
+                            <select id="company_industry" required>
+                                <option value="">Loading Industries...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="career_level">Tingkat Karir</label>
+                            <select id="career_level" required>
+                                <option value="">Loading Levels...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- #3 -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="experience_level">Pengalaman (Tahun)</label>
+                            <input type="number" id="experience_level" placeholder="Contoh: 2" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="education_level">Pendidikan Terakhir</label>
+                            <select id="education_level" required>
+                                <option value="">Pilih Pendidikan</option>
+                                <option value="SMA">SMA</option>
+                                <option value="SMU/SMK/STM">SMU/SMK/STM</option>
+                                <option value="Sertifikat Professional">Sertifikat Professional</option>
+                                <option value="D3 (Diploma)">D3 (Diploma)</option>
+                                <option value="D4 (Diploma)">D4 (Diploma)</option>
+                                <option value="Sarjana (S1)">Sarjana (S1)</option>
+                                <option value="Diploma Pascasarjana">Diploma Pascasarjana</option>
+                                <option value="Magister (S2)">Magister (S2)</option>
+                                <option value="Gelar Professional">Gelar Professional</option>
+                                <option value="Doktor (S3)">Doktor (S3)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- #4 -->
+                    <div class="form-group">
+                        <label for="employment_type">Tipe Pekerjaan</label>
+                        <select id="employment_type" required>
+                            <option value="">Pilih Tipe</option>
+                            <option value="Magang">Magang</option>
+                            <option value="Temporer">Temporer</option>
+                            <option value="Paruh Waktu">Paruh Waktu</option>
+                            <option value="Kontrak">Kontrak</option>
+                            <option value="Penuh Waktu">Penuh Waktu</option>
+                        </select>
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <button type="submit" id="predictBtn" class="btn-full">🔮 Predict Salary</button>
+                </form>
+
+                <!-- RESULT PREDICTION -->
+                <div id="result" class="result-card hidden">
+
+                    <div id="resultContent">
+                        <p class="label-result">Estimasi Gaji Anda:</p>
+                        <div class="salary-range">
+                            <span id="salaryValue">Rp 0</span>
+                        </div>
+
+                        <p id="salaryDelta" class="salary-delta hidden"></p>
+
+                        <div id="umrComparison" class="umr-badge hidden"></div>
+                        <p class="insight">Berdasarkan data pasar saat ini.</p>
+
+                        <!--<p id="insightText" class="insight-text hidden"></p>-->
+
+                    </div>
+
+                    <p id="retryText" class="retry-text hidden">
+                        🔁 Penasaran kalau skenario lain? <strong>Coba ubah profilmu dan cek potensi gaji lainnya 🚀</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRADE MARK -->
+        <footer>
+            <p>&copy; 2026 SalarySimulation Project. All rights reserved.</p>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+</html>
