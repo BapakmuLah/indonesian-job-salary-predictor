@@ -3,7 +3,7 @@
 A machine learning–based web application used to predict estimated salaries for jobs in Indonesia based on users’ professional profiles
 
 ## 📺 Live Demo
-- Frontend (UI) : [indonesian-salary-predictor.vercel.app](https://indonesian-salary-predictor.vercel.app/) (Vercel)
+- Frontend (UI) : [indonesian-job-salary-predictor.vercel.app](https://indonesian-job-salary-predictor.vercel.app/) (Vercel)
 - Backend (API) : https://sandking-indonesian-job-salary-predictor.hf.space/docs (Hugging Face Spaces) 
 
 ## ✨ Key Features
